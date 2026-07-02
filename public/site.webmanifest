@@ -1,0 +1,13 @@
+{
+  "name": "Dzire Finance - Car Loans Ankleshwar",
+  "short_name": "Dzire Finance",
+  "description": "Fast, transparent car finance for new and used vehicles in Ankleshwar, Gujarat.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1C2D",
+  "theme_color": "#0B1C2D",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

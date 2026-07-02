@@ -1,0 +1,229 @@
+.emi {
+  background: var(--bg);
+}
+
+.emi-panel {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  background: var(--navy);
+  overflow: hidden;
+}
+
+.emi-controls {
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.emi-field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.emi-field-head label {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.emi-field-value {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.emi-field-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.emi-field input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--orange) var(--fill), rgba(255, 255, 255, 0.14) var(--fill));
+  outline: none;
+  cursor: pointer;
+}
+
+.emi-field input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  background: transparent;
+  border-radius: 999px;
+}
+
+.emi-field input[type='range']::-moz-range-track {
+  height: 6px;
+  background: transparent;
+  border-radius: 999px;
+}
+
+.emi-field input[type='range']::-moz-range-progress {
+  height: 6px;
+  background: var(--orange);
+  border-radius: 999px;
+}
+
+.emi-field input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 4px solid var(--orange);
+  margin-top: -8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 180ms var(--ease);
+}
+
+.emi-field input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.emi-field input[type='range']::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 4px solid var(--orange);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.emi-field-range {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 10px;
+}
+
+.emi-result {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.emi-result-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 10px;
+}
+
+.emi-result-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 22px;
+  letter-spacing: -0.01em;
+}
+
+.emi-result-amount svg {
+  width: 26px;
+  height: 26px;
+  margin-right: 2px;
+  color: var(--orange-light);
+}
+
+.emi-result-amount span {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  margin-left: 4px;
+}
+
+.emi-gauge-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.emi-breakup-legend {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 26px;
+}
+
+.emi-breakup-legend .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.dot-orange {
+  background: var(--orange);
+}
+
+.dot-green {
+  background: var(--green);
+}
+
+.emi-result-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 26px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.emi-result-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.emi-result-row strong {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.emi-disclaimer {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 980px) {
+  .emi-panel {
+    grid-template-columns: 1fr;
+  }
+  .emi-result {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (max-width: 560px) {
+  .emi-controls,
+  .emi-result {
+    padding: 34px 24px;
+  }
+  .emi-result-amount {
+    font-size: 36px;
+  }
+}

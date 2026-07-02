@@ -1,0 +1,100 @@
+.car-card {
+  background: var(--white);
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-soft);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.car-card-media {
+  position: relative;
+}
+
+.car-card-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(10, 21, 34, 0.88);
+  color: var(--white);
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(201, 169, 97, 0.5);
+  backdrop-filter: blur(6px);
+}
+
+.car-card-body {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.car-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.car-card-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.car-card-type {
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+.car-card-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.car-card-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.car-card-price-label {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  margin-bottom: 2px;
+}
+
+.car-card-price {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--navy);
+}
+
+.car-card-emi {
+  text-align: right;
+}
+
+.car-card-emi-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 14px;
+  color: #b6491c;
+}
+
+.car-card-cta {
+  margin-top: 4px;
+}

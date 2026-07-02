@@ -1,0 +1,386 @@
+/* ===========================================================
+   DZIRE FINANCE — DESIGN SYSTEM
+   Luxury automotive-finance visual language.
+   Palette: Midnight Navy / Ember Orange / Emerald / Cloud White
+   Signature accent: Champagne hairline (used sparingly, luxury cue)
+   =========================================================== */
+
+:root {
+  /* Brand palette — Midnight instrument panel, ember tail-light, brass trim */
+  --navy: #0A1522;
+  --navy-deep: #030810;
+  --navy-light: #16283A;
+  --orange: #E36A2D;
+  --orange-light: #FFA36B;
+  --green: #1FA968;
+  --bg: #F8F6F1;
+  --gold: #C9A961; /* brass instrument-trim accent, used sparingly */
+  --gold-light: #E6D5A8;
+
+  --ink: #131F2C;
+  --ink-soft: #57667A;
+  --ink-faint: #8D9AA6;
+  --white: #ffffff;
+
+  --line: rgba(10, 21, 34, 0.09);
+  --line-soft: rgba(10, 21, 34, 0.05);
+
+  /* Typography — Fraunces (headline, warm editorial serif) /
+     Sora (labels & controls) / Inter (body) / JetBrains Mono (instrument readouts) */
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-head: 'Sora', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* Radii */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 10px rgba(11, 28, 45, 0.07);
+  --shadow-md: 0 12px 28px rgba(11, 28, 45, 0.12);
+  --shadow-lg: 0 24px 64px rgba(11, 28, 45, 0.20);
+  --shadow-orange: 0 14px 34px rgba(227, 106, 45, 0.30);
+
+  /* Glass — dark surfaces (used on navy backgrounds) */
+  --glass-dark-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+  --glass-dark-border: rgba(255, 255, 255, 0.16);
+
+  /* Glass — light surfaces (used on cloud-white backgrounds) */
+  --glass-light-bg: rgba(255, 255, 255, 0.72);
+  --glass-light-border: rgba(11, 28, 45, 0.07);
+
+  --container: 1200px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  color: var(--navy);
+  margin: 0;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+h3,
+h4 {
+  font-family: var(--font-head);
+  color: var(--navy);
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Layout helpers ---------- */
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 96px 0;
+}
+
+/* Brass stitch-line — a recurring hairline of dashes (the leather-stitch /
+   odometer-tick motif) that threads every section together, echoing the
+   trim on an instrument panel. */
+.section::before {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 1px;
+  margin: 0 auto 64px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0,
+    var(--gold) 5px,
+    transparent 5px,
+    transparent 11px
+  );
+  opacity: 0.55;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 64px 0;
+  }
+  .section::before {
+    margin-bottom: 44px;
+  }
+}
+
+.section-head {
+  max-width: 640px;
+  margin: 0 0 48px;
+}
+
+.section-head.center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 14px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.section-title {
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.section-sub {
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 14px 28px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), background 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--orange), #b6491c);
+  color: var(--white);
+  box-shadow: var(--shadow-orange);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(227, 106, 45, 0.38);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--white);
+  backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--navy);
+}
+
+.btn-outline:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+  transform: translateY(-2px);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-sm {
+  padding: 10px 18px;
+  font-size: 13px;
+}
+
+/* ---------- Glass panels ---------- */
+
+.glass-dark {
+  background: var(--glass-dark-bg);
+  border: 1px solid var(--glass-dark-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.glass-light {
+  background: var(--glass-light-bg);
+  border: 1px solid var(--glass-light-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Reveal-on-scroll ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Card hover lift ---------- */
+
+.lift {
+  transition: transform 280ms var(--ease), box-shadow 280ms var(--ease), border-color 280ms var(--ease);
+}
+
+.lift:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- Badges / pills ---------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: var(--font-head);
+}
+
+.pill-navy {
+  background: rgba(11, 28, 45, 0.06);
+  color: var(--navy);
+}
+
+.pill-green {
+  background: rgba(31, 169, 104, 0.12);
+  color: #16803f;
+}
+
+.pill-orange {
+  background: rgba(227, 106, 45, 0.12);
+  color: #c2540a;
+}
+
+/* Visually hidden but accessible */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(227, 106, 45, 0.35); }
+  50% { box-shadow: 0 0 0 12px rgba(227, 106, 45, 0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

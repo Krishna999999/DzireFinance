@@ -1,0 +1,80 @@
+.gauge {
+  position: relative;
+  width: 200px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.gauge-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gauge-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+
+.gauge-seg {
+  fill: none;
+  stroke-width: 13;
+  stroke-linecap: round;
+  transition: stroke-dasharray 500ms var(--ease), stroke-dashoffset 500ms var(--ease);
+}
+
+.gauge-seg-principal {
+  stroke: var(--orange);
+}
+
+.gauge-seg-interest {
+  stroke: var(--green);
+}
+
+.gauge-tick {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.5;
+}
+
+.gauge-needle-group {
+  transition: transform 550ms var(--ease);
+}
+
+.gauge-needle {
+  stroke: var(--gold);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.gauge-hub {
+  fill: var(--gold);
+  stroke: var(--navy-deep);
+  stroke-width: 2;
+}
+
+.gauge-readout {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gauge-readout-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--white);
+}
+
+.gauge-readout-label {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
